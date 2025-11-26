@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Düzce Gerçek Hayat Dedektiflik Oyunu</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-content">
+        <h1>Düzce Gerçek Hayat Dedektiflik Oyunu</h1>
+        <p>
+          Arkadaşlarınla veya ailenle Düzce sokaklarında gerçek bir dedektif
+          gibi ipuçlarını takip etmeye hazır mısın?
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn-outline" id="how-to-play-button">
+            Nasıl Oynanır?
+          </button>
+          <button type="button" class="btn-secondary" id="packages-button">
+            Paketler
+          </button>
+          <a href="#reservation" class="btn-primary">Rezervasyon Yap</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="reservation" class="section section-alt">
+        <h2>Rezervasyon Yap</h2>
+        <p class="section-subtitle">
+          Aşağıdaki formu doldurun; ekranda oluşan WhatsApp metnini tek tıkla
+          göndererek rezervasyonunuzu tamamlayın.
+        </p>
+        <div class="grid two-columns">
+          <form id="reservation-form" class="card form-card">
+            <div class="form-group">
+              <label for="name">Ad Soyad</label>
+              <input type="text" id="name" name="name" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Telefon Numaranız</label>
+              <input type="tel" id="phone" name="phone" required />
+            </div>
+            <div class="form-group">
+              <label for="date">Tarih</label>
+              <input type="date" id="date" name="date" required />
+            </div>
+            <div class="form-group">
+              <label for="time">Başlangıç Saati (10:00 - 21:00, oyun süresi 3 saattir)</label>
+              <button
+                type="button"
+                id="time-picker-button"
+                class="btn-outline full-width"
+              >
+                Saat Seç
+              </button>
+              <input type="hidden" id="time" name="time" />
+              <div id="time-options" class="time-options hidden">
+                <button type="button" class="time-option-button" data-time="10:00">
+                  10:00 - 13:00
+                </button>
+                <button type="button" class="time-option-button" data-time="11:00">
+                  11:00 - 14:00
+                </button>
+                <button type="button" class="time-option-button" data-time="12:00">
+                  12:00 - 15:00
+                </button>
+                <button type="button" class="time-option-button" data-time="13:00">
+                  13:00 - 16:00
+                </button>
+                <button type="button" class="time-option-button" data-time="14:00">
+                  14:00 - 17:00
+                </button>
+                <button type="button" class="time-option-button" data-time="15:00">
+                  15:00 - 18:00
+                </button>
+                <button type="button" class="time-option-button" data-time="16:00">
+                  16:00 - 19:00
+                </button>
+                <button type="button" class="time-option-button" data-time="17:00">
+                  17:00 - 20:00
+                </button>
+                <button type="button" class="time-option-button" data-time="18:00">
+                  18:00 - 21:00
+                </button>
+              </div>
+              <div id="selected-time-display" class="selected-time-display">
+                Henüz saat seçilmedi.
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="players">Katılımcı Sayısı</label>
+              <input
+                type="number"
+                id="players"
+                name="players"
+                min="1"
+                max="10"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="zone">Bölge Seçimi</label>
+              <select id="zone" name="zone" required>
+                <option value="">Seçiniz</option>
+                <option value="Kalıcı Konutlar – Anıtpark Çevresi (1000 TL)">
+                  Kalıcı Konutlar – Anıtpark Çevresi (1000 TL)
+                </option>
+                <option value="Beçi – Kampüs Çevresi (1000 TL)">
+                  Beçi – Kampüs Çevresi (1000 TL)
+                </option>
+                <option value="Kent Park (1000 TL)">Kent Park (1000 TL)</option>
+                <option
+                  value="Merkez AVM &amp; Anıtpark &amp; Millet Bahçesi (1000 TL)"
+                >
+                  Merkez AVM &amp; Anıtpark &amp; Millet Bahçesi (1000 TL)
+                </option>
+                <option value="Kalıcı Konutlar Kent Ormanı – Korku Temalı (2000 TL)">
+                  Kalıcı Konutlar Kent Ormanı – Korku Temalı (2000 TL)
+                </option>
+                <option value="Düzce İçinde Seçtiğim Konum Paketi (4000 TL)">
+                  Düzce İçinde Seçtiğim Konum Paketi (4000 TL)
+                </option>
+              </select>
+            </div>
+            <div class="form-group hidden" id="custom-location-group">
+              <label for="custom-location">
+                Düzce İçinde Seçtiğim Konum (Google Maps Linki)
+              </label>
+              <input
+                type="url"
+                id="custom-location"
+                name="customLocation"
+                placeholder="Google Maps konum linkini buraya yapıştırın"
+              />
+              <small class="field-hint">
+                Google Maps'ten Düzce içindeki istediğiniz konumu açıp bağlantıyı
+                kopyalayın ve buraya yapıştırın.
+              </small>
+            </div>
+            <div class="form-group">
+              <label for="theme">Konsept / Tema</label>
+              <select id="theme" name="theme" required>
+                <option value="">Seçiniz</option>
+                <option value="Macera / Arkadaş Grubu">Macera / Arkadaş Grubu</option>
+                <option value="Romantik Çift">Romantik Çift</option>
+                <option value="Doğum Günü / Özel Gün">Doğum Günü / Özel Gün</option>
+                <option value="Şirket / Ekip Etkinliği">Şirket / Ekip Etkinliği</option>
+                <option value="Korku Temalı">Korku Temalı</option>
+                <option value="Diğer (açıklamada belirtilecek)">
+                  Diğer (açıklamada belirtilecek)
+                </option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="notes">Ek Notlar / Özel İstekler</label>
+              <textarea
+                id="notes"
+                name="notes"
+                rows="4"
+                placeholder="Örneğin: Doğum günü sürprizi, isim, özel konsept, saat esnekliği vb."
+              ></textarea>
+            </div>
+            <button type="submit" class="btn-primary full-width">
+              Rezervasyon Metnini Oluştur
+            </button>
+          </form>
+
+          <div class="card">
+            <h3>Rezervasyon Mesajınız</h3>
+            <p>
+              Formu doldurduktan sonra aşağıda otomatik oluşan metni
+              <strong>WhatsApp</strong> veya <strong>e-posta</strong> ile bize
+              gönderebilirsiniz.
+            </p>
+            <textarea
+              id="generated-message"
+              readonly
+              rows="12"
+              class="generated-message"
+              placeholder="Önce formu doldurun..."
+            ></textarea>
+            <div class="actions">
+              <a
+                id="whatsapp-link"
+                class="btn-secondary"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp ile Gönder
+              </a>
+            </div>
+            <p class="contact-hint">
+              Dilerseniz doğrudan da arayabilirsiniz:
+              <br />
+              <strong>0530 131 71 57</strong> veya <strong>0536 477 72 66</strong>
+              <br />
+              E-posta: <strong>uurenstrn@gmail.com</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="modal" id="how-to-play-modal" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-header">
+            <h2 class="modal-title">Oyun Nasıl Oynanır?</h2>
+            <button class="modal-close" type="button" data-close-modal>&times;</button>
+          </div>
+          <div class="modal-body">
+            <p>
+              Düzce’de gerçek hayat dedektiflik oyunu; seçtiğiniz bölgede, belirlediğiniz
+              gün ve saatte kurulan bir <strong>ipucu avı</strong> oyunudur.
+            </p>
+            <ul>
+              <li><strong>1.</strong> Rezervasyon formundan bölge, tarih, saat ve konsepti seçersiniz.</li>
+              <li><strong>2.</strong> Biz, oyun saatinden önce bölgeye gidip A4 kağıtlarına ipuçları yerleştiririz.</li>
+              <li><strong>3.</strong> Her ipucunun bulunduğu alanın geniş açı fotoğrafını size göndeririz.</li>
+              <li><strong>4.</strong> Siz fotoğraftaki yeri bularak ipuçlarını sırayla çözersiniz.</li>
+              <li><strong>5.</strong> Son ipucunda, seçtiğiniz konsepte uygun sürpriz ödülle karşılaşırsınız.</li>
+            </ul>
+            <p>
+              Güvenlik ve rahatlık için uygun kıyafet ve ayakkabı ile gelmenizi, hava durumunu
+              göz önünde bulundurmanızı tavsiye ederiz.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal" id="packages-modal" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-header">
+            <h2 class="modal-title">Paketler ve Bölgeler</h2>
+            <button class="modal-close" type="button" data-close-modal>&times;</button>
+          </div>
+          <div class="modal-body">
+            <p>Bir paket seçtiğinizde rezervasyon ekranında ilgili bölge otomatik seçilecektir.</p>
+            <div class="package-list">
+              <button
+                type="button"
+                class="package-button"
+                data-zone="Kalıcı Konutlar – Anıtpark Çevresi (1000 TL)"
+              >
+                <span><strong>Kalıcı Konutlar – Anıtpark</strong></span>
+                <span>1000 TL</span>
+              </button>
+              <button
+                type="button"
+                class="package-button"
+                data-zone="Beçi – Kampüs Çevresi (1000 TL)"
+              >
+                <span><strong>Beçi – Kampüs Çevresi</strong></span>
+                <span>1000 TL</span>
+              </button>
+              <button
+                type="button"
+                class="package-button"
+                data-zone="Kent Park (1000 TL)"
+              >
+                <span><strong>Kent Park</strong></span>
+                <span>1000 TL</span>
+              </button>
+              <button
+                type="button"
+                class="package-button"
+                data-zone="Merkez AVM &amp; Anıtpark &amp; Millet Bahçesi (1000 TL)"
+              >
+                <span><strong>Merkez AVM · Anıtpark · Millet Bahçesi</strong></span>
+                <span>1000 TL</span>
+              </button>
+              <button
+                type="button"
+                class="package-button premium"
+                data-zone="Kalıcı Konutlar Kent Ormanı – Korku Temalı (2000 TL)"
+                data-theme="Korku Temalı"
+              >
+                <span><strong>Kalıcı Konutlar Kent Ormanı (Korku)</strong></span>
+                <span>2000 TL</span>
+              </button>
+              <button
+                type="button"
+                class="package-button"
+                data-zone="Düzce İçinde Seçtiğim Konum Paketi (4000 TL)"
+                data-custom-location="true"
+              >
+                <span><strong>Düzce İçinde Seçtiğim Konum Paketi</strong></span>
+                <span>4000 TL</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <p>Düzce Gerçek Hayat Dedektiflik Oyunu</p>
+        <p>
+          İletişim:
+          <a href="tel:05301317157">0530 131 71 57</a> ·
+          <a href="tel:05364777266">0536 477 72 66</a> ·
+          <a href="mailto:uurenstrn@gmail.com">uurenstrn@gmail.com</a>
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
+
